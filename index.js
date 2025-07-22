@@ -1,5 +1,6 @@
 let humanScore = 0;
 let computerScore = 0;
+
 const getComputerChoice = () => {
     const choices = ["rock", "paper", "scissors"];
     let index = Math.floor(Math.random() * 3);
@@ -27,5 +28,11 @@ const playRound = (humanChoice, computerChoice) => {
         return "You lose! " + computerChoice + " beats " + humanChoice;
     }
 }
+const playGame = () => {
+    for (let i = 0; i < 5; i++) {
+        console.log(playRound(getHumanChoice(), getComputerChoice()));
+    }
+    console.log("Final Score: You " + humanScore + " - Computer " + computerScore);
+}
 
-console.log(playRound(getHumanChoice(), getComputerChoice()));      
+playGame();
