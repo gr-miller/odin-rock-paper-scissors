@@ -1,0 +1,9 @@
+.game-container{
+    width: 100%;
+    max-width: 500px;
+}
+.score-container{
+    display: flex;
+    gap: 1rem;
+
+}
