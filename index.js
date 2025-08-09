@@ -1,44 +1,62 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const message = document.getElementById('message');
+const humanScoreDisplay = document.getElementById('human');
+const computerScoreDisplay = document.getElementById('computer');
+
 const getComputerChoice = () => {
-    const choices = ["rock", "paper", "scissors"];
+    const choices = ["rock", "paper", "scissor"];
     let index = Math.floor(Math.random() * 3);
     return choices[index];
 }
 
 const getHumanChoice = () => {
-    let choices = document.querySelector("#choices");
+    return new Promise((resolve) => {
+        let choices = document.querySelector("#choices");
 
-    choices.addEventListener('click', (e) => {
-        let target = e.target;
+        const handleClick = (e) => {
+            let target = e.target;
 
-        switch(target.id){
-            case 'rock':
-                return (target.id);
-            case 'paper':
-                return (target.id)
-            case 'scissor':
-                return (target.id);
-        }
+            if (["rock", "paper", "scissor"].includes(target.id)) {
+                // choices.removeEventListener('click', handleClick); // prevent multiple triggers
+                resolve(target.id);
+            }
+        };
+
+        choices.addEventListener('click', handleClick);
     });
-}
+};
 
 const playRound = (humanChoice, computerChoice) => {
-    if(!humanChoice) return;
+    if (!humanChoice) return;
     if (humanChoice === computerChoice) {
-        console.log("It's a tie!");
+        message.innerText = "It is a tie";
     } else if (
         (humanChoice === "rock" && computerChoice === "scissor") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissor" && computerChoice === "paper")
     ) {
         humanScore++;
-        console.log("You win!" + humanChoice + " beats " + computerChoice);
+        // console.log("You win!" + humanChoice + " beats " + computerChoice);
+        humanScoreDisplay.innerText = humanScore;
+        message.innerText = `You win!" ${humanChoice} beats ${computerChoice}`
     } else {
         computerScore++;
-        console.log("You lose! " + computerChoice + " beats " + humanChoice);
+        // console.log("You lose! " + computerChoice + " beats " + humanChoice);
+        computerScoreDisplay.innerText = computerScore;
+        message.innerText = `You lose!" ${computerChoice} beats ${humanChoice}`;
+
     }
 }
 
-playRound(getHumanChoice(), getComputerChoice());
+const game = async () => {
+    for (let round = 1; round <= 3; round++) {
+
+        const humanChoice = await getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+
+}
+game();
