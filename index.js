@@ -19,7 +19,6 @@ const getHumanChoice = () => {
             let target = e.target;
 
             if (["rock", "paper", "scissor"].includes(target.id)) {
-                // choices.removeEventListener('click', handleClick); // prevent multiple triggers
                 resolve(target.id);
             }
         };
@@ -56,6 +55,14 @@ const game = async () => {
         const humanChoice = await getHumanChoice();
         const computerChoice = getComputerChoice();
         playRound(humanChoice, computerChoice);
+    }
+    if (humanScore === computerScore){
+        message.innerText = "Its a tie";
+    } else if (humanScore > computerScore){
+        message.innerText = "You win";
+    } else {
+        message.innerText = "You lose";
+        
     }
 
 }
